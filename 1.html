@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redmi 17 (HyperOS 4.0.5.0) - সেফ সেটআপ গাইড</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      counter-reset: step-counter;
+    }
+
+    .step-card {
+      counter-increment: step-counter;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .step-title::before {
+      content: counter(step-counter) ". ";
+      color: var(--primary);
+    }
+
+    .step-time {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .step-path {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.96rem;
+    }
+
+    .verification {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .warning-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 0;
+    }
+
+    .warning-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p class="intro">
+      প্রথমে তোমার দুটো ধারণার টেকনিক্যাল বাস্তবতা পরিষ্কার করে নিই, তারপর তোমার <strong>Xiaomi HyperOS 4.0.5.0 (Android 17)</strong> ফোনের জন্য একদম টু-দ্য-পয়েন্ট সেটআপ গাইড দিচ্ছি।
+    </p>
+
+    <section>
+      <h2>১. TopNod কি আসলেই মিড-লেভেল অ্যাপ?</h2>
+      <p>প্লে স্টোরে মাত্র ৪০৩টা রিভিউ দেখে এটাকে ছোট বা মিড-লেভেল অ্যাপ মনে হওয়া স্বাভাবিক, কিন্তু ভেতরের তথ্য বলছে ভিন্ন কথা:</p>
+      <ul>
+        <li>
+          <strong>পেছনে বড় ফিনটেক ইনফ্রাস্ট্রাকচার:</strong> প্লে স্টোরের লিস্টিং অনুযায়ী এই অ্যাপটির প্যাকেজ নাম <code>com.ant.dt.topnod</code> এবং অফিশিয়াল সাপোর্ট ইমেইল <code>antgroup-inc.com</code>—অর্থাৎ এটি <strong>Ant Group (Alipay-এর মূল প্রতিষ্ঠান)</strong>-এর ডিজিটাল টেকনোলজি ইকোসিস্টেমের সাথে যুক্ত।
+        </li>
+        <li>
+          <strong>কঠোর অ্যান্টি-ফ্রড সিস্টেম:</strong> এদের সাম্প্রতিক আপডেটেই আলাদা করে <em>"Enhanced security risk detection"</em> যুক্ত করা হয়েছে। যেহেতু এতে নতুন ইউজারদের জন্য "$1,000 trial funds" ও ক্যাশ রিওয়ার্ডের মতো প্রমোশনাল অফার আছে, তাই মাল্টি-অ্যাকাউন্ট বা বোনাস অপব্যবহার ঠেকাতে এদের ব্যাকএন্ডে সাধারণ মিড-লেভেল অ্যাপের চেয়ে অনেক বেশি শক্তিশালী রিস্ক কন্ট্রোল ও ডিভাইস ফিঙ্গারপ্রিন্টিং কাজ করার সম্ভাবনা প্রবল।
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>২. নতুন ইউজার + অন্য জিমেইল কি Device Recall থেকে বাঁচাতে পারে?</h2>
+      <p><strong>না।</strong> এখানে একটা সূক্ষ্ম কিন্তু গুরুত্বপূর্ণ টেকনিক্যাল পার্থক্য আছে:</p>
+      <ul>
+        <li>
+          <strong>Device Recall কীভাবে কাজ করে:</strong> Google Play Integrity-এর <code>Device Recall</code> কোনো জিমেইল অ্যাকাউন্ট বা অ্যান্ড্রয়েড ইউজার প্রোফাইলের ওপর নির্ভর করে না। এটি সরাসরি তোমার ফোনের <strong>ফিজিক্যাল হার্ডওয়্যার অ্যাটাস্টেশন</strong>-এর সাথে যুক্ত হয়ে গুগলের সার্ভারে ডেটা (৩টি কাস্টম ফ্ল্যাগ) সংরক্ষণ করে।
+        </li>
+        <li>
+          <strong>ফলাফল:</strong> তুমি নতুন ইউজার বা Second Space খুলে সম্পূর্ণ নতুন জিমেইল লগইন করো, এমনকি ফোন <strong>ফ্যাক্টরি রিসেট</strong> দিলেও—গুগল প্লে সার্ভিস হার্ডওয়্যার চিনে ফেলে এবং অ্যাপটিকে আগের সেই ফ্ল্যাগ পাঠিয়ে দিতে পারে (যা সাধারণত ৩ বছর পর্যন্ত থাকে)।
+        </li>
+        <li>
+          <strong>তাহলে নতুন ইউজার খোলার লাভ কী?</strong> নতুন ইউজার/Second Space তোমাকে <strong>সফটওয়্যার-লেভেল প্রাইভেসি</strong> দেয়—অর্থাৎ এই অ্যাপটি তোমার মূল প্রোফাইলের গ্যালারি, কন্টাক্ট, মেসেজ, অন্যান্য অ্যাপের তালিকা, মূল জিমেইল বা পুরোনো <code>Android ID (SSAID)</code> দেখতে পাবে না।
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>৩. তোমার Redmi 17 (HyperOS 4.0.5.0 / Android 17)-এ সেফ সেটআপ</h2>
+      <p>
+        Xiaomi HyperOS-এ স্টক অ্যান্ড্রয়েডের "Multiple Users"-এর বদলে মূলত <strong>Second Space</strong> ব্যবহার করা হয় (ভেতরে এটি আলাদা অ্যান্ড্রয়েড ইউজার হিসেবেই কাজ করে)। HyperOS 4.0.5.0-এর বিল্ডভেদে দু-একটা মেনুর নাম সামান্য ভিন্ন হতে পারে; না পেলে Settings-এর সার্চ বারে নামটি লিখে সরাসরি যেতে পারবে।
+      </p>
+      <p>নতুন স্পেস তৈরি করে প্রাইভেসি লক করার ধাপগুলো নিচে দেওয়া হলো:</p>
+
+      <ol class="steps-list">
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">Second Space (নতুন ইউজার) চালু করা</h3>
+            <span class="step-time">৩-৫ মিনিট</span>
+          </div>
+          <div class="step-path">
+            Settings &rarr; Additional settings &rarr; Second space &rarr; Turn on Second space
+            <br>
+            <small>(অপশন না পেলে: Security অ্যাপ &rarr; Common features &rarr; Second space)</small>
+          </div>
+          <p>নতুন স্পেসের জন্য আলাদা পিন/পাসওয়ার্ড সেট করো এবং মূল স্পেস থেকে কোনো ডেটা ইম্পোর্ট কোরো না। ঢোকার পর প্লে স্টোরে আলাদা একটি জিমেইল লগইন করো।</p>
+          <div class="verification">
+            <strong>Verification:</strong> হোম স্ক্রিন একদম নতুন ফোনের মতো ফাঁকা দেখাবে এবং Gallery বা Contacts-এ তোমার মূল ফোনের কোনো ছবি বা নম্বর থাকবে না।
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">Advertising ID পুরোপুরি ডিলিট করা</h3>
+            <span class="step-time">১ মিনিট</span>
+          </div>
+          <div class="step-path">
+            নতুন স্পেসের ভেতর থেকেই যাও: Settings &rarr; Google &rarr; Ads &rarr; Delete advertising ID &rarr; Confirm
+          </div>
+          <div class="verification">
+            <strong>Verification:</strong> স্ক্রিনে "Get a new advertising ID" লেখা দেখাবে, অর্থাৎ কোনো সক্রিয় অ্যাড আইডি আর নেই।
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">Private DNS দিয়ে ব্যাকগ্রাউন্ড ট্র্যাকার ব্লক করা</h3>
+            <span class="step-time">১ মিনিট</span>
+          </div>
+          <div class="step-path">
+            Settings &rarr; More connectivity options &rarr; Private DNS &rarr; Private DNS provider hostname সিলেক্ট করো &rarr; বক্সে <code>dns.quad9.net</code> অথবা <code>dns.adguard-dns.com</code> লিখে Save করো।
+          </div>
+          <div class="verification">
+            <strong>Verification:</strong> Private DNS-এর নিচে কোনো "Couldn't connect" এরর ছাড়া তোমার দেওয়া হোস্টনেমটি দেখাবে এবং ব্রাউজারে ইন্টারনেট স্বাভাবিকভাবে চলবে।
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">লোকেশন ও ব্যাকগ্রাউন্ড স্ক্যানিং বন্ধ করা</h3>
+            <span class="step-time">১ মিনিট</span>
+          </div>
+          <div class="step-path">
+            Settings &rarr; Location &rarr; Location services &rarr; Wi-Fi scanning (অফ করো) &rarr; Bluetooth scanning (অফ করো)। এরপর এক ধাপ পেছনে এসে Location পুরোপুরি অফ করে দাও।
+          </div>
+          <div class="verification">
+            <strong>Verification:</strong> Wi-Fi scanning, Bluetooth scanning এবং মূল Location টগল—তিনটাই বন্ধ (grey) অবস্থায় থাকবে।
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">HyperOS-এর সিস্টেম ডায়াগনস্টিক ও অ্যাড ট্র্যাকিং বন্ধ করা</h3>
+            <span class="step-time">২ মিনিট</span>
+          </div>
+          <div class="step-path">
+            <strong>প্রথমে:</strong> Settings &rarr; Fingerprints, face data, and screen lock &rarr; Authorization &amp; revocation &rarr; <code>msa</code> (অফ করো)।
+            <br>
+            <strong>এরপর:</strong> Settings &rarr; Fingerprints, face data, and screen lock &rarr; Privacy &rarr; Usage &amp; diagnostics (অফ করো) &rarr; এক ধাপ পেছনে এসে Ad services &rarr; Personalized ad recommendations (অফ করো)।
+          </div>
+          <div class="verification">
+            <strong>Verification:</strong> <code>msa</code> এবং Personalized ad recommendations দুটোই অফ থাকবে।
+          </div>
+        </li>
+
+        <li class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">নেটওয়ার্ক প্রাইভেসি ও অ্যাপ পারমিশন লক করা</h3>
+            <span class="step-time">২ মিনিট</span>
+          </div>
+          <div class="step-path">
+            <strong>নেটওয়ার্কের জন্য:</strong> Settings &rarr; Security &amp; privacy (বা Safety &amp; emergency) &rarr; Mobile network security (ডিভাইস সাপোর্ট করলে) &rarr; 2G network protection অন করো এবং Network notifications চালু রাখো।
+            <br>
+            <strong>অ্যাপ ইনস্টল করার পর:</strong> Settings &rarr; Apps &rarr; Manage apps &rarr; [নির্দিষ্ট অ্যাপ] &rarr; App permissions &rarr; Camera, Contacts, Files/Photos এবং Location সব <code>Don't allow</code> সেট করো।
+          </div>
+          <div class="verification">
+            <strong>Verification:</strong> অ্যাপের App permissions পেজে "Allowed"-এর নিচে কোনো ব্যক্তিগত ডেটার পারমিশন দেখাবে না।
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <blockquote class="warning-box">
+      <strong>⚠️ সতর্কতা: ওয়ালেট ও বায়োমেট্রিক ডেটা</strong>
+      এই ধরনের ক্রিপ্টো বা ট্রেডিং অ্যাপ অনেক সময় সাইন-আপ বা ফ্রি রিওয়ার্ড ক্লেইম করার সময় KYC বা Biometric (ফেস স্ক্যান) চায়। সেকেন্ড স্পেস বা প্রাইভেসি সেটিংস চালু থাকলেও একবার নিজের আসল বায়োমেট্রিক বা এনআইডি দিলে সেটি সরাসরি তাদের সার্ভারে চলে যাবে—তাই যেকোনো নতুন ফিনটেক অ্যাপে ব্যক্তিগত ডকুমেন্ট বা ফেস ভেরিফিকেশন দেওয়ার আগে ভালোভাবে যাচাই করে নিও।
+    </blockquote>
+  </main>
+</body>
+</html>
